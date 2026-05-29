@@ -1,0 +1,1927 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Бизнес-процессы | Посуточная аренда 52 объекта</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0B0F19;
+            --bg-secondary: #111827;
+            --bg-card: #1A1F2E;
+            --bg-card-hover: #1F2937;
+            --border: #2D3748;
+            --border-light: #374151;
+            --text-primary: #F9FAFB;
+            --text-secondary: #9CA3AF;
+            --text-muted: #6B7280;
+            --accent-1: #3B82F6;
+            --accent-2: #8B5CF6;
+            --accent-3: #10B981;
+            --accent-4: #F59E0B;
+            --accent-5: #EF4444;
+            --accent-6: #EC4899;
+            --accent-7: #06B6D4;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .bg-grid {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: 
+                linear-gradient(rgba(59,130,246,0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(59,130,246,0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .bg-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.4;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .orb-1 { width: 600px; height: 600px; background: var(--accent-1); top: -200px; left: -200px; }
+        .orb-2 { width: 500px; height: 500px; background: var(--accent-2); bottom: -150px; right: -150px; }
+        .orb-3 { width: 400px; height: 400px; background: var(--accent-3); top: 40%; left: 50%; }
+
+        .header {
+            position: relative;
+            z-index: 10;
+            padding: 60px 40px 40px;
+            text-align: center;
+            background: linear-gradient(180deg, rgba(11,15,25,0.9) 0%, transparent 100%);
+        }
+
+        .header-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 20px;
+            background: rgba(59,130,246,0.1);
+            border: 1px solid rgba(59,130,246,0.3);
+            border-radius: 100px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--accent-1);
+            margin-bottom: 24px;
+        }
+
+        .header h1 {
+            font-size: 48px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #3B82F6, #8B5CF6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 16px;
+            letter-spacing: -1px;
+        }
+
+        .header p {
+            font-size: 18px;
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 0 auto 32px;
+        }
+
+        .header-stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item { text-align: center; }
+        .stat-number {
+            font-size: 36px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #10B981, #06B6D4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .stat-label {
+            font-size: 13px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .canvas-container {
+            position: relative;
+            z-index: 10;
+            padding: 20px 40px 60px;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        .swimlane {
+            margin-bottom: 24px;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            background: rgba(26,31,46,0.6);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .swimlane:hover {
+            border-color: var(--border-light);
+            box-shadow: 0 0 40px rgba(59, 130, 246, 0.15);
+        }
+
+        .swimlane-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 20px 28px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .swimlane-header:hover { background: rgba(255,255,255,0.02); }
+
+        .swimlane-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            flex-shrink: 0;
+        }
+
+        .swimlane-title { flex: 1; }
+        .swimlane-title h2 { font-size: 20px; font-weight: 700; margin-bottom: 4px; }
+        .swimlane-title span { font-size: 13px; color: var(--text-muted); }
+
+        .swimlane-toggle {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 18px;
+        }
+
+        .swimlane-toggle:hover {
+            background: rgba(255,255,255,0.1);
+            color: var(--text-primary);
+        }
+
+        .swimlane-content {
+            max-height: 5000px;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+        }
+
+        .swimlane.collapsed .swimlane-content { max-height: 0; }
+        .swimlane.collapsed .swimlane-toggle { transform: rotate(-90deg); }
+
+        .process-flow {
+            padding: 0 28px 28px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .process-stage {
+            display: flex;
+            gap: 16px;
+            align-items: stretch;
+        }
+
+        .stage-number {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 14px;
+            flex-shrink: 0;
+            margin-top: 4px;
+        }
+
+        .stage-content {
+            flex: 1;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px 24px;
+            transition: all 0.3s;
+        }
+
+        .stage-content:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--border-light);
+        }
+
+        .stage-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .stage-name { font-size: 16px; font-weight: 600; color: var(--text-primary); }
+
+        .stage-tags {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .tag-system { background: rgba(59,130,246,0.15); color: #60A5FA; }
+        .tag-auto { background: rgba(16,185,129,0.15); color: #34D399; }
+        .tag-manual { background: rgba(245,158,11,0.15); color: #FBBF24; }
+        .tag-kpi { background: rgba(236,72,153,0.15); color: #F472B6; }
+        .tag-alert { background: rgba(239,68,68,0.15); color: #F87171; }
+        .tag-approval { background: rgba(139,92,246,0.15); color: #A78BFA; }
+
+        .stage-description {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-bottom: 12px;
+        }
+
+        .stage-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border);
+        }
+
+        .detail-item { display: flex; flex-direction: column; gap: 4px; }
+        .detail-label {
+            font-size: 11px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .detail-value { font-size: 13px; color: var(--text-primary); font-weight: 500; }
+
+        .sub-processes {
+            margin-top: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .sub-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 14px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 8px;
+            border-left: 3px solid var(--accent-1);
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .sub-item::before {
+            content: "→";
+            color: var(--accent-1);
+            font-weight: 700;
+        }
+
+        .integration-flow {
+            display: flex;
+            justify-content: center;
+            padding: 8px 0;
+            position: relative;
+        }
+
+        .flow-arrow {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            padding: 12px 24px;
+            background: rgba(59,130,246,0.08);
+            border: 1px dashed rgba(59,130,246,0.3);
+            border-radius: 12px;
+            font-size: 12px;
+            color: var(--accent-1);
+        }
+
+        .flow-arrow .arrow-icon {
+            font-size: 20px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(4px); }
+        }
+
+        .cross-connections {
+            position: relative;
+            padding: 40px;
+            margin: 20px 0;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+        }
+
+        .cross-connections h3 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 24px;
+            text-align: center;
+        }
+
+        .connections-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 16px;
+        }
+
+        .connection-card {
+            padding: 20px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            transition: all 0.3s;
+        }
+
+        .connection-card:hover {
+            border-color: var(--accent-1);
+            background: rgba(59,130,246,0.05);
+        }
+
+        .connection-card h4 {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .connection-card p {
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 40px;
+            color: var(--text-muted);
+            font-size: 13px;
+            border-top: 1px solid var(--border);
+            margin-top: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 { font-size: 32px; }
+            .canvas-container { padding: 10px 16px; }
+            .process-stage { flex-direction: column; }
+            .stage-number { margin-top: 0; }
+            .header-stats { gap: 20px; }
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-primary); }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--border-light); }
+
+        @media print {
+            .bg-grid, .bg-orb { display: none; }
+            body { background: white; color: black; }
+            .swimlane { break-inside: avoid; }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-grid"></div>
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+    <div class="bg-orb orb-3"></div>
+
+    <header class="header">
+        <div class="header-badge">
+            <span>🏢</span> Посуточная аренда квартир | Один город | 52 объекта
+        </div>
+        <h1>Бизнес-процессы компании</h1>
+        <p>Полная карта процессов: от привлечения клиента до финансового учёта. Интеграция Битрикс24 + Bnovo.</p>
+        <div class="header-stats">
+            <div class="stat-item">
+                <div class="stat-number">52</div>
+                <div class="stat-label">Объектов</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">5</div>
+                <div class="stat-label">Отделов</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">2</div>
+                <div class="stat-label">Системы</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">∞</div>
+                <div class="stat-label">Процессов</div>
+            </div>
+        </div>
+    </header>
+
+    <div class="canvas-container">
+
+        <!-- ==================== ОТДЕЛ МАРКЕТИНГА ==================== -->
+        <div class="swimlane" id="marketing">
+            <div class="swimlane-header" onclick="toggleSwimlane('marketing')">
+                <div class="swimlane-icon" style="background: linear-gradient(135deg, rgba(236,72,153,0.2), rgba(139,92,246,0.2)); color: #EC4899;">📢</div>
+                <div class="swimlane-title">
+                    <h2>Отдел маркетинга</h2>
+                    <span>Привлечение клиентов, брендинг, аналитика каналов, управление репутацией</span>
+                </div>
+                <div class="swimlane-toggle">▼</div>
+            </div>
+            <div class="swimlane-content">
+                <div class="process-flow">
+
+                    <div class="process-stage">
+                        <div class="stage-number" style="background: linear-gradient(135deg, #EC4899, #8B5CF6); color: white;">1</div>
+                        <div class="stage-content">
+                            <div class="stage-header">
+                                <span class="stage-name">Стратегическое планирование и анализ рынка</span>
+                                <div class="stage-tags">
+                                    <span class="tag tag-manual">Ручной</span>
+                                    <span class="tag tag-kpi">KPI</span>
+                                </div>
+                            </div>
+                            <div class="stage-description">
+                                Анализ сезонности, конкурентов, ценообразования. Формирование маркетингового плана на месяц/квартал.
+                            </div>
+                            <div class="sub-processes">
+                                <div class="sub-item">Мониторинг цен конкурентов (парсинг / ручной сбор)</div>
+                                <div class="sub-item">Анализ загрузки по районам и типам квартир</div>
+                                <div class="sub-item">Прогнозирование спроса на основе исторических данных</div>
+                                <div class="sub-item">Формирование бюджета на рекламу по каналам</div>
+                            </div>
+                            <div class="stage-details">
+                                <div class="detail-item">
+                                    <span class="detail-label">Система</span>
+                                    <span class="detail-value">Google Sheets / Excel → Битрикс24 (Задачи)</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Ответственный</span>
+                                    <span class="detail-value">Руководитель маркетинга</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Периодичность</span>
+                                    <span class="detail-value">Ежемесячно (1-5 числа)</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">KPI</span>
+                                    <span class="detail-value">CAC, ROMI, Доля рынка</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="process-stage">
+                        <div class="stage-number" style="background: linear-gradient(135deg, #EC4899, #8B5CF6); color: white;">2</div>
+                        <div class="stage-content">
+                            <div class="stage-header">
+                                <span class="stage-name">Управление каналами продаж (OTA)</span>
+                                <span class="stage-tags">
+                                    <span class="tag tag-system">Bnovo</span>
+                                    <span class="tag tag-auto">Авто</span>
+                                </span>
+                            </div>
+                            <div class="stage-description">
+                                Синхронизация календарей, цен и доступности на всех площадках через Bnovo Channel Manager.
+                            </div>
+                            <div class="sub-processes">
+                                <div class="sub-item">Настройка тарифов и минимального срока проживания в Bnovo</div>
+                                <div class="sub-item">Автоматическая синхронизация с Яндекс.Аренда, Суточно.ру, Airbnb, Booking, Ostrovok</div>
+                                <div class="sub-item">Мониторинг блокировок и двойных бронирований</div>
+                                <div class="sub-item">Управление рейтингами и ответами на отзывы на площадках</div>
+                            </div>
+                            <div class="stage-details">
+                                <div class="detail-item">
+                                    <span class="detail-label">Система</span>
+                                    <span class="detail-value">Bnovo (Channel Manager)</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Ответственный</span>
+                                    <span class="detail-value">Маркетолог + Менеджер по OTA</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Частота</span>
+                                    <span class="detail-value">Ежедневный мониторинг</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">KPI</span>
+                                    <span class="detail-value">Загрузка объектов, RevPAR</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="process-stage">
+                        <div class="stage-number" style="background: linear-gradient(135deg, #EC4899, #8B5CF6); color: white;">3</div>
+                        <div class="stage-content">
+                            <div class="stage-header">
+                                <span class="stage-name">Контекстная и таргетированная реклама</span>
+                                <span class="stage-tags">
+                                    <span class="tag tag-system">Я.Директ</span>
+                                    <span class="tag tag-system">VK Реклама</span>
+                                    <span class="tag tag-kpi">KPI</span>
+                                </span>
+                            </div>
+                            <div class="stage-description">
+                                Запуск и оптимизация рекламных кампаний. Отслеживание эффективности через UTM-метки и коллтрекинг.
+                            </div>
+                            <div class="sub-processes">
+                                <div class="sub-item">Создание объявлений с привязкой к конкретным объектам / районам</div>
+                                <div class="sub-item">Настройка UTM-меток для отслеживания источников в Битрикс24</div>
+                                <div class="sub-item">A/B тестирование креативов и посадочных страниц</div>
+                                <div class="sub-item">Еженедельная корректировка ставок и бюджетов</div>
+                            </div>
+                            <div class="stage-details">
+                                <div class="detail-item">
+                                    <span class="detail-label">Система</span>
+                                    <span class="detail-value">Я.Директ / VK / Битрикс24 (CRM-аналитика)</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Ответственный</span>
+                                    <span class="detail-value">Performance-маркетолог</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">KPI</span>
+                                    <span class="detail-value">CPC, CTR, CPL, конверсия в бронь</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="process-stage">
+                        <div class="stage-number" style="background: linear-gradient(135deg, #EC4899, #8B5CF6); color: white;">4</div>
+                        <div class="stage-content">
+                            <div class="stage-header">
+                                <span class="stage-name">SMM и управление репутацией</span>
+                                <span class="stage-tags">
+                                    <span class="tag tag-manual">Ручной</span>
+                                    <span class="tag tag-kpi">KPI</span>
+                                </span>
+                            </div>
+                            <div class="stage-description">
+                                Ведение соцсетей, работа с отзывами, формирование лояльности аудитории.
+                            </div>
+                            <div class="sub-processes">
+                                <div class="sub-item">Публикация контента (объекты, отзывы, life-hack для гостей)</div>
+                                <div class="sub-item">Мониторинг и ответ на отзывы на всех площадках в течение 2 часов</div>
+                                <div class="sub-item">Работа с негативом: эскалация в отдел заботы при серьёзных случаях</div>
+                                <div class="sub-item">Сбор UGC-контента от гостей для дальнейшего использования</div>
+                            </div>
+                            <div class="stage-details">
+                                <div class="detail-item">
+                                    <span class="detail-label">Система</span>
+                                    <span class="detail-value">SMM-планер + Битрикс24 (Задачи на ответы)</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">KPI</span>
+                                    <span class="detail-value">ER, охваты, рейтинг на площадках (≥4.7)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="process-stage">
+                        <div class="stage-number" style="background: linear-gradient(135deg, #EC4899, #8B5CF6); color: white;">5</div>
+                        <div class="stage-content">
+                            <div class="stage-header">
+                                <span class="stage-name">SEO и собственный сайт</span>
+                                <span class="stage-tags">
+                                    <span class="tag tag-system">SEO</span>
+                                    <span class="tag tag-auto">Авто</span>
+                                </span>
+                            </div>
+                            <div class="stage-description">
+                                Оптимизация сайта, работа с органическим трафиком, ведение блога.
+                            </div>
+                            <div class="sub-processes">
+                                <div class="sub-item">Технический SEO-аудит сайта</div>
+                                <div class="sub-item">Написание SEO-статей ("где остановиться в [городе]", "лучшие районы")</div>
+                                <div class="sub-item">Интеграция онлайн-бронирования с Bnovo (виджет бронирования)</div>
+                                <div class="sub-item">Настройка Google Analytics / Яндекс.Метрики с целями на бронирование</div>
+                            </div>
+                            <div class="stage-details">
+                                <div class="detail-item">
+                                    <span class="detail-label">KPI</span>
+                                    <span class="detail-value">Органический трафик, позиции по ключевым запросам</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="process-stage">
+                        <div class="stage-number" style="background: linear-gradient(135deg, #EC4899, #8B5CF6); color: white;">6</div>
+                        <div class="stage-content">
+                            <div class="stage-header">
+                                <span class="stage-name">Фотосъёмка и контент для объектов</span>
+                                <span class="stage-tags">
+                                    <span class="tag tag-manual">Ручной</span>
+                                    <span class="tag tag-approval">Согласование</span>
+                                </span>
+                            </div>
+                            <div class="stage-description">
+                                Профессиональная съёмка новых и обновление фото существующих объектов.
+                            </div>
+                            <div class="sub-processes">
+                                <div class="sub-item">Заявка на съёмку через Битрикс24 (задача отделу заботы — подготовить объект)</div>
+                                <div class="sub-item">Проведение фотосессии (проф. фотограф / контент-мейкер)</div>
+                                <div class="sub-item">Обработка и согласование фото с руководителем</div>
+                                <div class="sub-item">Загрузка в Bnovo, на сайт, в OTA-площадки</div>
+                            </div>
+                            <div class="stage-details">
+                                <div class="detail-item">
+                                    <span class="detail-label">Система</span>
+                                    <span class="detail-value">Битрикс24 (задачи) + Облако + Bnovo</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Периодичность</span>
+                                    <span class="detail-value">Новые объекты — сразу; обновление — раз в год</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="process-stage">
+                        <div class="stage-number" style="background: linear-gradient(135deg, #EC4899, #8B5CF6); color: white;">7</div>
+                        <div class="stage-content">
+                            <div class="stage-header">
+                                <span class="stage-name">Аналитика и отчётность маркетинга</span>
+                                <span class="stage-tags">
+                                    <span class="tag tag-system">Битрикс24</span>
+                                    <span class="tag tag-kpi">KPI</span>
+                                </span>
+                            </div>
+                            <div class="stage-description">
+                                Сбор данных из всех источников, формирование отчётов для руководства.
+                            </div>
+                            <div class="sub-processes">
+                                <div class="sub-item">Еженедельный отчёт по лидам из каждого канала (Битрикс24 — отчёты по источникам)</div>
+                                <div class="sub-item">Ежемесячный отчёт ROMI по каналам</div>
+                                <div class="sub-item">Анализ воронки продаж по этапам в CRM</div>
+                                <div class="sub-item">Подготовка рекомендаций по перераспределению бюджета</div>
+                            </div>
+                            <div class="stage-details">
+                                <div class="detail-item">
+                                    <span class="detail-label">Система</span>
+                                    <span class="detail-value">Битрикс24 (BI-конструктор / отчёты)</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">KPI</span>
+                                    <span class="detail-value">CAC по каналам, LTV, NPS</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Flow arrow -->
+        <div class="integration-flow">
+            <div class="flow-arrow">
+                <span class="arrow-icon">↓</span>
+                <span>Лиды и бронирования передаются в Отдел продаж</span>
+            </div>
+        </div>
+
+        <!-- ==================== ОТДЕЛ ПРОДАЖ ==================== -->
+        <div class="swimlane" id="sales">
+            <div class="swimlane-header" onclick="toggleSwimlane('sales')">
+                <div class="swimlane-icon" style="background: linear-gradient(135deg, rgba(59,130,246,0.2), rgba(6,182,212,0.2)); color: #3B82F6;">💼</div>
+                <div class="swimlane-title">
+                    <h2>Отдел продаж</h2>
+                    <span>Обработка заявок, консультации, бронирование, работа с гостем до/во время/после проживания</span>
+                </div>
+                <div class="swimlane-toggle">▼</div>
+            </div>
+            <div class="swimlane-content">
+                <div class="process-flow">
+
+                    <div class="process-stage">
+                        <div class="stage-number" style="background: linear-gradient(135deg, #3B82F6, #06B6D4); color: white;">1</div>
+                        <div class="stage-content">
+                            <div class="stage-header">
+                                <span class="stage-name">Приём и распределение лидов</span>
+                                <span class="stage-tags">
+                                    <span class="tag tag-system">Битрикс24</span>
+                                    <span class="tag tag-auto">Авто</span>
+                                </span>
+                            </div>
+                            <div class="stage-description">
+                                Все заявки попадают в Битрикс24 автоматически из разных каналов. Распределение по менеджерам.
+                            </div>
+                            <div class="sub-processes">
+                                <div class="sub-item">Звонки → интеграция телефонии (Манго / Zadarma / Roistat) → автосоздание лида</div>
+                                <div class="sub-item">Заявки с сайта → веб-форма Битрикс24 → лид</div>
+                                <div class="sub-item">Мессенджеры (WhatsApp, Telegram) → Открытые линии Битрикс24 → лид</div>
+                                <div class="sub-item">Бронирования из Bnovo (OTA) → автоматически создают сделку в CRM</div>
+                                <div class="sub-item">Автораспределение по правилам (свободный менеджер / по объектам / round-robin)</div>
+                            </div>
+                            <div class="stage-details">
+                                <div class="detail-item">
+                                    <span class="detail-label">Система</span>
+                                    <span class="detail-value">Битрикс24 (CRM + Открытые линии)</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">SLA</span>
+                                    <span class="detail-value">Ответ в течение 5 минут (в рабочее время)</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">KPI</span>
+                                    <span class="detail-value">Скорость ответа, % необработанных лидов</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="process-stage">
+                        <div class="stage-number" style="background: linear-gradient(135deg, #3B82F6, #06B6D4); color: white;">2</div>
+                        <div class="stage-content">
+                            <div class="stage-header">
+                                <span class="stage-name">Квалификация и консультация</span>
+                                <span class="stage-tags">
+                                    <span class="tag tag-manual">Ручной</span>
+                                    <span class="tag tag-kpi">KPI</span>
+                                </span>
+                            </div>
+                            <div class="stage-description">
+                                Менеджер уточняет потребности гостя, подбирает объект, консультирует по условиям.
+                            </div>
+                            <div class="sub-processes">
+                                <div class="sub-item">Уточнение дат, количества гостей, цели поездки</div>
+                                <div class="sub-item">Подбор 2-3 вариантов из доступных в Bnovo (проверка календаря)</div>
+                                <div class="sub-item">Отправка фото/видео объекта через мессенджер или ссылку на сайт</div>
+                                <div class="sub-item">Информирование о правилах (заезд/выезд, залог, документы)</div>
+                                <div class="sub-item">Фиксация всех коммуникаций в таймлайне лида/сделки Битрикс24</div>
+                            </div>
+                            <div class="stage-details">
+                                <div class="detail-item">
+                                    <span class="detail-label">Система</span>
+                                    <span class="detail-value">Битрикс24 (CRM) + Bnovo (проверка доступности)</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">SLA</span>
+                                    <span class="detail-value">Квалификация в течение 30 минут</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">KPI</span>
+                                    <span class="detail-value">Конверсия лида → сделка, средний чек</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="process-stage">
+                        <div class="stage-number" style="background: linear-gradient(135deg, #3B82F6, #06B6D4); color: white;">3</div>
+                        <div class="stage-content">
+                            <div class="stage-header">
+                                <span class="stage-name">Бронирование и создание сделки</span>
+                                <span class="stage-tags">
+                                    <span class="tag tag-system">Битрикс24</span>
+                                    <span class="tag tag-system">Bnovo</span>
+                                    <span class="tag tag-auto">Авто</span>
+                                </span>
+                            </div>
+                            <div class="stage-description">
+                                Оформление брони в Bnovo, создание сделки в Битрикс24, выставление счёта.
+                            </div>
+                            <div class="sub-processes">
+                                <div class="sub-item">Блокировка дат в Bnovo (синхронизация с OTA-площадками)</div>
+                                <div class="sub-item">Создание сделки в Битрикс24 с привязкой к объекту и гостю</div>
+                                <div class="sub-item">Формирование договора оферты / договора аренды (шаблон в Битрикс24)</div>
+                                <div class="sub-item">Выставление счёта на предоплату (30-100% в зависимости от срока)</div>
+                                <div class="sub-item">Отправка реквизитов для оплаты + инструкций по заезду</div>
+                                <div class="sub-item">Автоматическое уведомление отдела заботы о новом бронировании</div>
+                            </div>
+                            <div class="stage-details">
+                                <div class="detail-item">
+                                    <span class="detail-label">Система</span>
+                                    <span class="detail-value">Bnovo + Битрикс24 + СБП/эквайринг</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Автоматизация</span>
+                                    <span class="detail-value">БП Битрикс24: смена статуса при оплате</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">KPI</span>
+                                    <span class="detail-value">Время бронирования, % отказов на этапе оплаты</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="process-stage">
+                        <div class="stage-number" style="background: linear-gradient(135deg, #3B82F6, #06B6D4); color: white;">4</div>
+                        <div class="stage-content">
+                            <div class="stage-header">
+                                <span class="stage-name">Подготовка к заезду</span>
+                                <span class="stage-tags">
+                                    <span class="tag tag-system">Битрикс24</span>
+                                    <span class="tag tag-manual">Ручной</span>
+                                </span>
+                            </div>
+                            <div class="stage-description">
+                                Контроль оплаты, подготовка инструкций, передача информации отделу заботы.
+                            </div>
+                            <div class="sub-processes">
+                                <div class="sub-item">Контроль поступления предоплаты (автоуведомление при оплате)</div>
+                                <div class="sub-item">Формирование и отправка инструкции по заезду (адрес, код от домофона, Wi-Fi)</div>
+                                <div class="sub-item">Создание задачи в Битрикс24 для горничной: подготовка объекта к заезду</div>
+                                <div class="sub-item">Напоминание гостю за день до заезда (авторассылка из Битрикс24)</div>
+                                <div class="sub-item">Проверка наличия ключей и их готовности (задача кладовщику)</div>
+                            </div>
+                            <div class="stage-details">
+                                <div class="detail-item">
+                                    <span class="detail-label">Система</span>
+                                    <span class="detail-value">Битрикс24 (БП + задачи)</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">SLA</span>
+                                    <span class="detail-value">Подготовка объекта за 2 часа до заезда</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="process-stage">
+                        <div class="stage-number" style="background: linear-gradient(135deg, #3B82F6, #06B6D4); color: white;">5</div>
+                        <div class="stage-content">
+                            <div class="stage-header">
+                                <span class="stage-name">Заезд гостя</span>
+                                <span class="stage-tags">
+                                    <span class="tag tag-system">Bnovo</span>
+                                    <span class="tag tag-manual">Ручной</span>
+                                </span>
+                            </div>
+                            <div class="stage-description">
+                                Сопровождение заезда, передача ключей, решение оперативных вопросов.
+                            </div>
+                            <div class="sub-processes">
+                                <div class="sub-item">Self-check-in: отправка кода/ключа через мессенджер (предпочтительно)</div>
+                                <div class="sub-item">Личная встреча: координация времени, передача ключей кладовщиком</div>
+                                <div class="sub-item">Фиксация факта заезда в Bnovo (статус "Заселён")</div>
+                                <div class="sub-item">Сбор документов (фото паспорта) для отчётности в Битрикс24</div>
+                                <div class="sub-item">Оперативная поддержка 24/7 по телефону / мессенджеру</div>
+                            </div>
+                            <div class="stage-details">
+                                <div class="detail-item">
+                                    <span class="detail-label">Система</span>
+                                    <span class="detail-value">Bnovo + WhatsApp/Telegram + Битрикс24</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">KPI</span>
+                                    <span class="detail-value">% успешных заездов без инцидентов</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="process-stage">
+                        <div class="stage-number" style="background: linear-gradient(135deg, #3B82F6, #06B6D4); color: white;">6</div>
+                        <div class="stage-content">
+                            <div class="stage-header">
+                                <span class="stage-name">Сопровождение проживания</span>
+                                <span class="stage-tags">
+                                    <span class="tag tag-manual">Ручной</span>
+                                    <span class="tag tag-system">Битрикс24</span>
+                                </span>
+                            </div>
+                            <div class="stage-description">
+                                Решение вопросов гостя во время проживания, координация с отделом заботы.
+                            </div>
+                            <div class="sub-processes">
+                                <div class="sub-item">Приём обращений гостя (сломался чайник, нет горячей воды и т.д.)</div>
+                                <div class="sub-item">Создание задачи в Битрикс24 для отдела заботы с приоритетом</div>
+                                <div class="sub-item">Продление брони: проверка доступности в Bnovo → обновление сделки</div>
+                                <div class="sub-item">Дополнительные услуги: трансфер, уборка, поздний выезд</div>
+                                <div class="sub-item">Ежедневный мониторинг статуса проживания через Bnovo</div>
+                            </div>
+                            <div class="stage-details">
+                                <div class="detail-item">
+                                    <span class="detail-label">SLA</span>
+                                    <span class="detail-value">Ответ на обращение в течение 15 минут</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">KPI</span>
+                                    <span class="detail-value">NPS, % повторных бронирований</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="process-stage">
+                        <div class="stage-number" style="background: linear-gradient(135deg, #3B82F6, #06B6D4); color: white;">7</div>
+                        <div class="stage-content">
+                            <div class="stage-header">
+                                <span class="stage-name">Выезд и закрытие сделки</span>
+                                <span class="stage-tags">
+                                    <span class="tag tag-system">Bnovo</span>
+                                    <span class="tag tag-system">Битрикс24</span>
+                                </span>
+                            </div>
+                            <div class="stage-description">
+                                Контроль выезда, проверка объекта, возврат залога, закрытие сделки.
+                            </div>
+                            <div class="sub-processes">
+                                <div class="sub-item">Напоминание о выезде за 2 часа (авторассылка)</div>
+                                <div class="sub-item">Инструкция по выезду (где оставить ключи, как закрыть дверь)</div>
+                                <div class="sub-item">Задача горничной на уборку после выезда (автосоздание в Битрикс24)</div>
+                                <div class="sub-item">Проверка объекта координатором / горничной на наличие повреждений</div>
+                                <div class="sub-item">Возврат залога (если не было ущерба) в течение 24 часов</div>
+                                <div class="sub-item">Закрытие сделки в Битрикс24, перевод в статус "Успешно реализовано"</div>
+                                <div class="sub-item">Запрос отзыва (авторассылка через 1 день после выезда)</div>
+                            </div>
+                            <div class="stage-details">
+                                <div class="detail-item">
+                                    <span class="detail-label">Система</span>
+                                    <span class="detail-value">Bnovo + Битрикс24 + платёжная система</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">KPI</span>
+                                    <span class="detail-value">% возвратов залога в срок, рейтинг отзывов</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="process-stage">
+                        <div class="stage-number" style="background: linear-gradient(135deg, #3B82F6, #06B6D4); color: white;">8</div>
+                        <div class="stage-content">
+                            <div class="stage-header">
+                                <span class="stage-name">Работа с повторными клиентами</span>
+                                <span class="stage-tags">
+                                    <span class="tag tag-system">Битрикс24</span>
+                                    <span class="tag tag-auto">Авто</span>
+                                </span>
+                            </div>
+                            <div class="stage-description">
+                                Программа лояльности, персональные предложения, реактивация.
+                            </div>
+                            <div class="sub-processes">
+                                <div class="sub-item">Сегментация клиентской базы (частота, сумма, предпочтения)</div>
+                                <div class="sub-item">Авторассылка персональных предложений (скидка 10% на следующий заезд)</div>
+                                <div class="sub-item">Праздничные поздравления (автоматизация в Битрикс24)</div>
+                                <div class="sub-item">Реактивация "спящих" клиентов (спецпредложения)</div>
+                            </div>
+                            <div class="stage-details">
+                                <div class="detail-item">
+                                    <span class="detail-label">KPI</span>
+                                    <span class="detail-value">% повторных бронирований, LTV</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Flow arrow -->
+        <div class="integration-flow">
+            <div class="flow-arrow">
+                <span class="arrow-icon">↓</span>
+                <span>Операционные задачи передаются в Отдел заботы об объектах</span>
+            </div>
+        </div>
+
+        <!-- ==================== ОТДЕЛ ЗАБОТЫ ОБ ОБЪЕКТАХ ==================== -->
+        <div class="swimlane" id="care">
+            <div class="swimlane-header" onclick="toggleSwimlane('care')">
+                <div class="swimlane-icon" style="background: linear-gradient(135deg, rgba(16,185,129,0.2), rgba(6,182,212,0.2)); color: #10B981;">🏠</div>
+                <div class="swimlane-title">
+                    <h2>Отдел заботы об объектах</h2>
+                    <span>Горничные, мастера, кладовщики. Уборка, ремонт, инвентарь, подготовка к заездам</span>
+                </div>
+                <div class="swimlane-toggle">▼</div>
+            </div>
+            <div class="swimlane-content">
+                <div class="process-flow">
+
+                    <div class="process-stage">
+                        <div class="stage-number" style="background: linear-gradient(135deg, #10B981, #06B6D4); color: white;">1</div>
+                        <div class="stage-content">
+                            <div class="stage-header">
+                                <span class="stage-name">Планирование уборок</span>
+                                <span class="stage-tags">
+                                    <span class="tag tag-system">Bnovo</span>
+                                    <span class="tag tag-system">Битрикс24</span>
+                                    <span class="tag tag-auto">Авто</span>
+                                </span>
+                            </div>
+                            <div class="stage-description">
+                                Автоматическое формирование расписания уборок на основе календаря бронирований.
+                            </div>
+                            <div class="sub-processes">
+                                <div class="sub-item">Bnovo передаёт данные о заездах/выездах в Битрикс24</div>
+                                <div class="sub-item">Автосоздание задач "Уборка после выезда" с дедлайном</div>
+                                <div class="sub-item">Распределение по горничным с учётом географии (районы города)</div>
+                                <div class="sub-item">Учёт времени на переезды между объектами</div>
+                                <div class="sub-item">Ежедневный дашборд уборок на сегодня/завтра</div>
+                            </div>
+                            <div class="stage-details">
+                                <div class="detail-item">
+                                    <span class="detail-label">Система</span>
+                                    <span class="detail-value">Bnovo → Битрикс24 (задачи + календарь)</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">SLA</span>
+                                    <span class="detail-value">Уборка за 2 часа до следующего заезда</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">KPI</span>
+                                    <span class="detail-value">% уборок в срок, время на объект</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="process-stage">
+                        <div class="stage-number" style="background: linear-gradient(135deg, #10B981, #06B6D4); color: white;">2</div>
+                        <div class="stage-content">
+                            <div class="stage-header">
+                                <span class="stage-name">Стандарт уборки и контроль качества</span>
+                                <span class="stage-tags">
+                                    <span class="tag tag-manual">Ручной</span>
+                                    <span class="tag tag-kpi">KPI</span>
+                                </span>
+                            </div>
+                            <div class="stage-description">
+                                Чек-листы уборки, фотоотчёты, проверка координатором.
+                            </div>
+                            <div class="sub-processes">
+                                <div class="sub-item">Мобильное приложение Битрикс24: чек-лист уборки (30+ пунктов)</div>
+                                <div class="sub-item">Фотоотчёт "до/после" через мобильное приложение</div>
+                                <div class="sub-item">Проверка координатором случайных объектов (20% выборочно)</div>
+                                <div class="sub-item">Оценка качества по 5-балльной шкале</div>
+                                <div class="sub-item">Обратная связь горничной: дефекты, необходимость ремонта, замена текстиля</div>
+                            </div>
+                            <div class="stage-details">
+                                <div class="detail-item">
+                                    <span class="detail-label">Система</span>
+                                    <span class="detail-value">Битрикс24 (моб. приложение + чек-листы)</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">KPI</span>
+                                    <span class="detail-value">Оценка качества ≥4.5, % жалоб на чистоту</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="process-stage">
+                        <div class="stage-number" style="background: linear-gradient(135deg, #10B981, #06B6D4); color: white;">3</div>
+                        <div class="stage-content">
+                            <div class="stage-header">
+                                <span class="stage-name">Ремонт и обслуживание</span>
+                                <span class="stage-tags">
+                                    <span class="tag tag-system">Битрикс24</span>
+                                    <span class="tag tag-manual">Ручной</span>
+                                </span>
+                            </div>
+                            <div class="stage-description">
+                                Приём заявок на ремонт, назначение мастеров, контроль выполнения.
+                            </div>
+                            <div class="sub-processes">
+                                <div class="sub-item">Заявка от горничной / гостя / менеджера → задача в Битрикс24</div>
+                                <div class="sub-item">Категоризация: срочный (до 4 часов) / плановый / косметический</div>
+                                <div class="sub-item">Назначение мастера (сантехник, электрик, мебельщик, общий)</div>
+                                <div class="sub-item">Согласование доступа к объекту (координация с бронированиями)</div>
+                                <div class="sub-item">Фотоотчёт выполненной работы, закрытие задачи</div>
+                                <div class="sub-item">Учёт расходных материалов (списание со склада)</div>
+                            </div>
+                            <div class="stage-details">
+                                <div class="detail-item">
+                                    <span class="detail-label">Система</span>
+                                    <span class="detail-value">Битрикс24 (задачи + склады)</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">SLA</span>
+                                    <span class="detail-value">Срочный: 4 часа; Плановый: 48 часов</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">KPI</span>
+                                    <span class="detail-value">% закрытых заявок в срок, повторные вызовы</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="process-stage">
+                        <div class="stage-number" style="background: linear-gradient(135deg, #10B981, #06B6D4); color: white;">4</div>
+                        <div class="stage-content">
+                            <div class="stage-header">
+                                <span class="stage-name">Управление складом и инвентарём</span>
+                                <span class="stage-tags">
+                                    <span class="tag tag-system">Битрикс24</span>
+                                    <span class="tag tag-manual">Ручной</span>
+                                </span>
+                            </div>
+                            <div class="stage-description">
+                                Учёт текстиля, бытовой химии, расходников. Закупки, инвентаризация.
+                            </div>
+                            <div class="sub-processes">
+                                <div class="sub-item">Ведение склада в Битрикс24 (складской учёт)</div>
+                                <div class="sub-item">Минимальные остатки: автоуведомление при критическом уровне</div>
+                                <div class="sub-item">Выдача расходников горничным (заявка → списание)</div>
+                                <div class="sub-item">Инвентаризация: ежемесячная сверка факт/учёт</div>
+                                <div class="sub-item">Закупка нового инвентаря (заявка → согласование → заказ)</div>
+                                <div class="sub-item">Учёт постельного белья: количество комплектов на объект, график замены</div>
+                            </div>
+                            <div class="stage-details">
+                                <div class="detail-item">
+                                    <span class="detail-label">Система</span>
+                                    <span class="detail-value">Битрикс24 (Складской учёт)</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Ответственный</span>
+                                    <span class="detail-value">Кладовщик + Завхоз</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">KPI</span>
+                                    <span class="detail-value">% дефицита, стоимость расходов на объект</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="process-stage">
+                        <div class="stage-number" style="background: linear-gradient(135deg, #10B981, #06B6D4); color: white;">5</div>
+                        <div class="stage-content">
+                            <div class="stage-header">
+                                <span class="stage-name">Управление ключами и доступом</span>
+                                <span class="stage-tags">
+                                    <span class="tag tag-system">Битрикс24</span>
+                                    <span class="tag tag-alert">Критично</span>
+                                </span>
+                            </div>
+                            <div class="stage-description">
+                                Учёт ключей, кодов доступа, замков. Безопасность и контроль.
+                            </div>
+                            <div class="sub-processes">
+                                <div class="sub-item">Учёт всех комплектов ключей в Битрикс24 (карточка объекта)</div>
+                                <div class="sub-item">Выдача ключей менеджеру / кладовщику (подпись в системе)</div>
+                                <div class="sub-item">Смена кодов Smart Lock при каждом выезде (автоматизация)</div>
+                                <div class="sub-item">Контроль возврата ключей после сдачи объекта</div>
+                                <div class="sub-item">Учёт потерянных ключей, заказ дубликатов</div>
+                            </div>
+                            <div class="stage-details">
+                                <div class="detail-item">
+                                    <span class="detail-label">Система</span>
+                                    <span class="detail-value">Битрикс24 + Smart Lock (если используется)</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">KPI</span>
+                                    <span class="detail-value">% инцидентов с доступом, потерянные ключи</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="process-stage">
+                        <div class="stage-number" style="background: linear-gradient(135deg, #10B981, #06B6D4); color: white;">6</div>
+                        <div class="stage-content">
+                            <div class="stage-header">
+                                <span class="stage-name">Плановое обслуживание объектов</span>
+                                <span class="stage-tags">
+                                    <span class="tag tag-manual">Ручной</span>
+                                    <span class="tag tag-system">Битрикс24</span>
+                                </span>
+                            </div>
+                            <div class="stage-description">
+                                Регулярные проверки состояния объектов, плановый ремонт, обновление интерьера.
+                            </div>
+                            <div class="sub-processes">
+                                <div class="sub-item">Ежеквартальный осмотр всех 52 объектов (чек-лист в Битрикс24)</div>
+                                <div class="sub-item">Плановая замена изношенного оборудования (холодильники, стиралки, матрасы)</div>
+                                <div class="sub-item">Косметический ремонт: график обновления (раз в 2-3 года)</div>
+                                <div class="sub-item">Обновление текстиля и посуды (ежегодно / по износу)</div>
+                                <div class="sub-item">Проверка работы бытовой техники, замена фильтров, дымовых датчиков</div>
+                            </div>
+                            <div class="stage-details">
+                                <div class="detail-item">
+                                    <span class="detail-label">Система</span>
+                                    <span class="detail-value">Битрикс24 (задачи + чек-листы)</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Периодичность</span>
+                                    <span class="detail-value">Ежеквартально + по необходимости</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">KPI</span>
+                                    <span class="detail-value">Средний рейтинг объектов, % жалоб на состояние</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="process-stage">
+                        <div class="stage-number" style="background: linear-gradient(135deg, #10B981, #06B6D4); color: white;">7</div>
+                        <div class="stage-content">
+                            <div class="stage-header">
+                                <span class="stage-name">Приёмка новых объектов</span>
+                                <span class="stage-tags">
+                                    <span class="tag tag-manual">Ручной</span>
+                                    <span class="tag tag-approval">Согласование</span>
+                                </span>
+                            </div>
+                            <div class="stage-description">
+                                Подготовка новой квартиры к сдаче: ремонт, оснащение, фотосъёмка, запуск.
+                            </div>
+                            <div class="sub-processes">
+                                <div class="sub-item">Осмотр квартиры, составление дефектной ведомости</div>
+                                <div class="sub-item">Ремонт и косметическая подготовка (задачи мастерам в Битрикс24)</div>
+                                <div class="sub-item">Закупка и установка мебели, техники, текстиля (задача кладовщику)</div>
+                                <div class="sub-item">Генеральная уборка перед запуском</div>
+                                <div class="sub-item">Фотосъёмка (задача маркетингу)</div>
+                                <div class="sub-item">Создание карточки объекта в Bnovo и Битрикс24</div>
+                                <div class="sub-item">Тестовое бронирование и проверка всех процессов</div>
+                            </div>
+                            <div class="stage-details">
+                                <div class="detail-item">
+                                    <span class="detail-label">Система</span>
+                                    <span class="detail-value">Битрикс24 (проект) + Bnovo</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Срок</span>
+                                    <span class="detail-value">7-14 дней от осмотра до запуска</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="process-stage">
+                        <div class="stage-number" style="background: linear-gradient(135deg, #10B981, #06B6D4); color: white;">8</div>
+                        <div class="stage-content">
+                            <div class="stage-header">
+                                <span class="stage-name">Отчётность отдела заботы</span>
+                                <span class="stage-tags">
+                                    <span class="tag tag-system">Битрикс24</span>
+                                    <span class="tag tag-kpi">KPI</span>
+                                </span>
+                            </div>
+                            <div class="stage-description">
+                                Еженедельная и ежемесячная отчётность по работе отдела.
+                            </div>
+                            <div class="sub-processes">
+                                <div class="sub-item">Отчёт по уборкам: количество, качество, время выполнения</div>
+                                <div class="sub-item">Отчёт по ремонтам: количество заявок, среднее время закрытия, стоимость</div>
+                                <div class="sub-item">Отчёт по складу: остатки, закупки, расходы</div>
+                                <div class="sub-item">Анализ жалоб гостей на состояние объектов</div>
+                            </div>
+                            <div class="stage-details">
+                                <div class="detail-item">
+                                    <span class="detail-label">Система</span>
+                                    <span class="detail-value">Битрикс24 (отчёты + BI)</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Периодичность</span>
+                                    <span class="detail-value">Еженедельно / Ежемесячно</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Flow arrow -->
+        <div class="integration-flow">
+            <div class="flow-arrow">
+                <span class="arrow-icon">↓</span>
+                <span>Финансовые данные передаются в Финансовый отдел</span>
+            </div>
+        </div>
+
+        <!-- ==================== ФИНАНСОВЫЙ ОТДЕЛ ==================== -->
+        <div class="swimlane" id="finance">
+            <div class="swimlane-header" onclick="toggleSwimlane('finance')">
+                <div class="swimlane-icon" style="background: linear-gradient(135deg, rgba(245,158,11,0.2), rgba(239,68,68,0.2)); color: #F59E0B;">💰</div>
+                <div class="swimlane-title">
+                    <h2>Финансовый отдел</h2>
+                    <span>Учёт выручки, расходов, зарплат, отчётность, взаимодействие с арендодателями</span>
+                </div>
+                <div class="swimlane-toggle">▼</div>
+            </div>
+            <div class="swimlane-content">
+                <div class="process-flow">
+
+                    <div class="process-stage">
+                        <div class="stage-number" style="background: linear-gradient(135deg, #F59E0B, #EF4444); color: white;">1</div>
+                        <div class="stage-content">
+                            <div class="stage-header">
+                                <span class="stage-name">Учёт выручки и платежей</span>
+                                <span class="stage-tags">
+                                    <span class="tag tag-system">Bnovo</span>
+                                    <span class="tag tag-system">Битрикс24</span>
+                                    <span class="tag tag-auto">Авто</span>
+                                </span>
+                            </div>
+                            <div class="stage-description">
+                                Автоматический сбор данных о бронированиях, платежах, комиссиях OTA.
+                            </div>
+                            <div class="sub-processes">
+                                <div class="sub-item">Ежедневная выгрузка данных из Bnovo: бронирования, суммы, каналы</div>
+                                <div class="sub-item">Сверка с платёжными системами (эквайринг, СБП, наличные)</div>
+                                <div class="sub-item">Учёт комиссий OTA (10-20% в зависимости от площадки)</div>
+                                <div class="sub-item">Учёт штрафов за отмены и no-show</div>
+                                <div class="sub-item">Формирование ежедневного отчёта о выручке</div>
+                            </div>
+                            <div class="stage-details">
+                                <div class="detail-item">
+                                    <span class="detail-label">Система</span>
+                                    <span class="detail-value">Bnovo → Excel / 1С / Битрикс24 (отчёты)</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Ответственный</span>
+                                    <span class="detail-value">Финансовый директор + Бухгалтер</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Периодичность</span>
+                                    <span class="detail-value">Ежедневно</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="process-stage">
+                        <div class="stage-number" style="background: linear-gradient(135deg, #F59E0B, #EF4444); color: white;">2</div>
+                        <div class="stage-content">
+                            <div class="stage-header">
+                                <span class="stage-name">Учёт операционных расходов</span>
+                                <span class="stage-tags">
+                                    <span class="tag tag-system">Битрикс24</span>
+                                    <span class="tag tag-manual">Ручной</span>
+                                </span>
+                            </div>
+                            <div class="stage-description">
+                                Контроль всех затрат: коммунальные услуги, ремонт, инвентарь, зарплаты.
+                            </div>
+                            <div class="sub-processes">
+                                <div class="sub-item">Коммунальные платежи по 52 объектам (автоплатежи / ручная оплата)</div>
+                                <div class="sub-item">Расходы на ремонт и обслуживание (данные из задач Битрикс24)</div>
+                                <div class="sub-item">Закупки инвентаря и расходников (складской учёт)</div>
+                                <div class="sub-item">Расходы на маркетинг (данные из рекламных кабинетов)</div>
+                                <div class="sub-item">Расходы на аренду объектов (договоры с собственниками)</div>
+                            </div>
+                            <div class="stage-details">
+                                <div class="detail-item">
+                                    <span class="detail-label">Система</span>
+                                    <span class="detail-value">1С / Excel + Битрикс24 (задачи на расходы)</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">KPI</span>
+                                    <span class="detail-value">OPEX на объект, % расходов от выручки</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="process-stage">
+                        <div class="stage-number" style="background: linear-gradient(135deg, #F59E0B, #EF4444); color: white;">3</div>
+                        <div class="stage-content">
+                            <div class="stage-header">
+                                <span class="stage-name">Расчёт зарплат и мотивации</span>
+                                <span class="stage-tags">
+                                    <span class="tag tag-system">Битрикс24</span>
+                                    <span class="tag tag-manual">Ручной</span>
+                                </span>
+                            </div>
+                            <div class="stage-description">
+                                Расчёт заработной платы по отделам с учётом KPI и мотивации.
+                            </div>
+                            <div class="sub-processes">
+                                <div class="sub-item">Менеджеры продаж: оклад + % от выручки / количества бронирований</div>
+                                <div class="sub-item">Горничные: оклад + бонус за качество (оценка координатора)</div>
+                                <div class="sub-item">Мастера: почасовая оплата / заявка + материалы</div>
+                                <div class="sub-item">Маркетинг: оклад + KPI-бонусы (ROMI, CAC)</div>
+                                <div class="sub-item">Данные для расчёта из отчётов Битрикс24 и Bnovo</div>
+                            </div>
+                            <div class="stage-details">
+                                <div class="detail-item">
+                                    <span class="detail-label">Система</span>
+                                    <span class="detail-value">Битрикс24 (отчёты) + 1С ЗУП</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Периодичность</span>
+                                    <span class="detail-value">Ежемесячно (до 10 числа)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="process-stage">
+                        <div class="stage-number" style="background: linear-gradient(135deg, #F59E0B, #EF4444); color: white;">4</div>
+                        <div class="stage-content">
+                            <div class="stage-header">
+                                <span class="stage-name">Взаимодействие с арендодателями</span>
+                                <span class="stage-tags">
+                                    <span class="tag tag-manual">Ручной</span>
+                                    <span class="tag tag-system">Битрикс24</span>
+                                </span>
+                            </div>
+                            <div class="stage-description">
+                                Учёт договоров аренды, контроль платежей собственникам, переговоры.
+                            </div>
+                            <div class="sub-processes">
+                                <div class="sub-item">Ведение реестра договоров аренды (сроки, суммы, индексация)</div>
+                                <div class="sub-item">Автоматические напоминания о сроках оплаты аренды (Битрикс24)</div>
+                                <div class="sub-item">Переговоры о продлении / пересмотре условий (за 2 месяца до окончания)</div>
+                                <div class="sub-item">Учёт залоговых платежей и их возврата</div>
+                                <div class="sub-item">Работа с претензиями собственников (повреждения, просрочки)</div>
+                            </div>
+                            <div class="stage-details">
+                                <div class="detail-item">
+                                    <span class="detail-label">Система</span>
+                                    <span class="detail-value">Битрикс24 (контакты + задачи) + Excel</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">KPI</span>
+                                    <span class="detail-value">% продлённых договоров, средняя ставка аренды</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="process-stage">
+                        <div class="stage-number" style="background: linear-gradient(135deg, #F59E0B, #EF4444); color: white;">5</div>
+                        <div class="stage-content">
+                            <div class="stage-header">
+                                <span class="stage-name">Бухгалтерский учёт и налоги</span>
+                                <span class="stage-tags">
+                                    <span class="tag tag-manual">Ручной</span>
+                                    <span class="tag tag-system">1С</span>
+                                </span>
+                            </div>
+                            <div class="stage-description">
+                                Полный бухгалтерский учёт, налоговая отчётность, взаимодействие с банком.
+                            </div>
+                            <div class="sub-processes">
+                                <div class="sub-item">Ведение бухгалтерии (УСН / ОСНО в зависимости от системы налогообложения)</div>
+                                <div class="sub-item">Формирование и сдача налоговой отчётности (ежеквартально / ежемесячно)</div>
+                                <div class="sub-item">Ведение кассовых операций (при наличии кассы)</div>
+                                <div class="sub-item">Работа с банком: выписки, платежи, кредитные линии</div>
+                                <div class="sub-item">Взаимодействие с налоговой при проверках</div>
+                            </div>
+                            <div class="stage-details">
+                                <div class="detail-item">
+                                    <span class="detail-label">Система</span>
+                                    <span class="detail-value">1С Бухгалтерия / МойСклад / Контур.Эльба</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Ответственный</span>
+                                    <span class="detail-value">Главный бухгалтер</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="process-stage">
+                        <div class="stage-number" style="background: linear-gradient(135deg, #F59E0B, #EF4444); color: white;">6</div>
+                        <div class="stage-content">
+                            <div class="stage-header">
+                                <span class="stage-name">Финансовое планирование и бюджетирование</span>
+                                <span class="stage-tags">
+                                    <span class="tag tag-manual">Ручной</span>
+                                    <span class="tag tag-kpi">KPI</span>
+                                </span>
+                            </div>
+                            <div class="stage-description">
+                                Составление бюджета, прогнозирование денежных потоков, инвестиционные решения.
+                            </div>
+                            <div class="sub-processes">
+                                <div class="sub-item">Ежемесячный прогноз выручки на основе бронирований (Bnovo)</div>
+                                <div class="sub-item">Планирование CAPEX (приобретение новых объектов, ремонт)</div>
+                                <div class="sub-item">Управление денежным потоком (cash-flow): прогноз на 3 месяца</div>
+                                <div class="sub-item">Анализ рентабельности по объектам (выручка — расходы — аренда)</div>
+                                <div class="sub-item">Рекомендации по ценообразованию (совместно с маркетингом)</div>
+                            </div>
+                            <div class="stage-details">
+                                <div class="detail-item">
+                                    <span class="detail-label">Система</span>
+                                    <span class="detail-value">Excel / Google Sheets + данные Bnovo/Битрикс24</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">KPI</span>
+                                    <span class="detail-value">EBITDA, ROI по объектам, cash-flow</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="process-stage">
+                        <div class="stage-number" style="background: linear-gradient(135deg, #F59E0B, #EF4444); color: white;">7</div>
+                        <div class="stage-content">
+                            <div class="stage-header">
+                                <span class="stage-name">Финансовая отчётность для руководства</span>
+                                <span class="stage-tags">
+                                    <span class="tag tag-kpi">KPI</span>
+                                    <span class="tag tag-system">BI</span>
+                                </span>
+                            </div>
+                            <div class="stage-description">
+                                Формирование управленческой отчётности для принятия стратегических решений.
+                            </div>
+                            <div class="sub-processes">
+                                <div class="sub-item">Еженедельный отчёт: выручка, загрузка, средний чек по объектам</div>
+                                <div class="sub-item">Ежемесячный P&L (прибыль и убытки) по компании и по объектам</div>
+                                <div class="sub-item">Анализ себестоимости: прямые / косвенные расходы</div>
+                                <div class="sub-item">Сравнительный анализ объектов (топ-прибыльные / убыточные)</div>
+                                <div class="sub-item">Рекомендации по оптимизации (закрытие нерентабельных, расширение успешных)</div>
+                            </div>
+                            <div class="stage-details">
+                                <div class="detail-item">
+                                    <span class="detail-label">Система</span>
+                                    <span class="detail-value">Power BI / Google Data Studio / Excel</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Периодичность</span>
+                                    <span class="detail-value">Еженедельно / Ежемесячно</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Flow arrow -->
+        <div class="integration-flow">
+            <div class="flow-arrow">
+                <span class="arrow-icon">↓</span>
+                <span>IT-инфраструктура поддерживает все отделы</span>
+            </div>
+        </div>
+
+        <!-- ==================== IT / ТЕХНИЧЕСКИЙ ОТДЕЛ ==================== -->
+        <div class="swimlane" id="it">
+            <div class="swimlane-header" onclick="toggleSwimlane('it')">
+                <div class="swimlane-icon" style="background: linear-gradient(135deg, rgba(6,182,212,0.2), rgba(59,130,246,0.2)); color: #06B6D4;">⚙️</div>
+                <div class="swimlane-title">
+                    <h2>IT / Технический отдел</h2>
+                    <span>Интеграция систем, автоматизация, техподдержка, разработка, безопасность данных</span>
+                </div>
+                <div class="swimlane-toggle">▼</div>
+            </div>
+            <div class="swimlane-content">
+                <div class="process-flow">
+
+                    <div class="process-stage">
+                        <div class="stage-number" style="background: linear-gradient(135deg, #06B6D4, #3B82F6); color: white;">1</div>
+                        <div class="stage-content">
+                            <div class="stage-header">
+                                <span class="stage-name">Интеграция Битрикс24 и Bnovo</span>
+                                <span class="stage-tags">
+                                    <span class="tag tag-system">API</span>
+                                    <span class="tag tag-auto">Авто</span>
+                                </span>
+                            </div>
+                            <div class="stage-description">
+                                Настройка и поддержка двусторонней связи между CRM и Channel Manager.
+                            </div>
+                            <div class="sub-processes">
+                                <div class="sub-item">Синхронизация бронирований: Bnovo → Битрикс24 (создание сделок)</div>
+                                <div class="sub-item">Синхронизация статусов оплаты между системами</div>
+                                <div class="sub-item">Передача данных о гостях (ФИО, телефон, email) в CRM</div>
+                                <div class="sub-item">Автосоздание задач на уборку при выезде гостя</div>
+                                <div class="sub-item">Мониторинг ошибок интеграции, логирование</div>
+                            </div>
+                            <div class="stage-details">
+                                <div class="detail-item">
+                                    <span class="detail-label">Система</span>
+                                    <span class="detail-value">Bnovo API + Битрикс24 API / вебхуки</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Ответственный</span>
+                                    <span class="detail-value">IT-специалист / Разработчик</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">SLA</span>
+                                    <span class="detail-value">Аптайм 99.5%, реакция на сбои — 1 час</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="process-stage">
+                        <div class="stage-number" style="background: linear-gradient(135deg, #06B6D4, #3B82F6); color: white;">2</div>
+                        <div class="stage-content">
+                            <div class="stage-header">
+                                <span class="stage-name">Настройка и поддержка Битрикс24</span>
+                                <span class="stage-tags">
+                                    <span class="tag tag-system">Битрикс24</span>
+                                    <span class="tag tag-manual">Ручной</span>
+                                </span>
+                            </div>
+                            <div class="stage-description">
+                                Администрирование CRM: настройка воронок, автоматизаций, прав доступа.
+                            </div>
+                            <div class="sub-processes">
+                                <div class="sub-item">Настройка воронок продаж (этапы: Лид → Квалификация → Бронь → Оплата → Заезд → Закрытие)</div>
+                                <div class="sub-item">Настройка бизнес-процессов (автосоздание задач, уведомления, смена статусов)</div>
+                                <div class="sub-item">Управление правами доступа (роли: менеджер, руководитель, админ)</div>
+                                <div class="sub-item">Настройка отчётов и дашбордов для каждого отдела</div>
+                                <div class="sub-item">Интеграция телефонии, мессенджеров, email</div>
+                                <div class="sub-item">Регулярное обновление и бэкап данных</div>
+                            </div>
+                            <div class="stage-details">
+                                <div class="detail-item">
+                                    <span class="detail-label">Система</span>
+                                    <span class="detail-value">Битрикс24 (Корпоративный портал)</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">KPI</span>
+                                    <span class="detail-value">% использования CRM сотрудниками, время настройки новых процессов</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="process-stage">
+                        <div class="stage-number" style="background: linear-gradient(135deg, #06B6D4, #3B82F6); color: white;">3</div>
+                        <div class="stage-content">
+                            <div class="stage-header">
+                                <span class="stage-name">Настройка и поддержка Bnovo</span>
+                                <span class="stage-tags">
+                                    <span class="tag tag-system">Bnovo</span>
+                                    <span class="tag tag-manual">Ручной</span>
+                                </span>
+                            </div>
+                            <div class="stage-description">
+                                Администрирование Channel Manager: объекты, тарифы, интеграции с OTA.
+                            </div>
+                            <div class="sub-processes">
+                                <div class="sub-item">Создание и настройка карточек объектов (52 квартиры)</div>
+                                <div class="sub-item">Настройка тарифов, сезонности, минимальных сроков</div>
+                                <div class="sub-item">Подключение и настройка OTA-каналов (Яндекс.Аренда, Суточно.ру и др.)</div>
+                                <div class="sub-item">Настройка платёжных систем (эквайринг, СБП)</div>
+                                <div class="sub-item">Настройка автоматических сообщений гостям (подтверждение, напоминание)</div>
+                                <div class="sub-item">Резервное копирование данных бронирований</div>
+                            </div>
+                            <div class="stage-details">
+                                <div class="detail-item">
+                                    <span class="detail-label">Система</span>
+                                    <span class="detail-value">Bnovo (админ-панель)</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">KPI</span>
+                                    <span class="detail-value">% синхронизации с OTA, количество двойных бронирований = 0</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="process-stage">
+                        <div class="stage-number" style="background: linear-gradient(135deg, #06B6D4, #3B82F6); color: white;">4</div>
+                        <div class="stage-content">
+                            <div class="stage-header">
+                                <span class="stage-name">Разработка и доработка автоматизаций</span>
+                                <span class="stage-tags">
+                                    <span class="tag tag-system">Битрикс24</span>
+                                    <span class="tag tag-auto">Авто</span>
+                                </span>
+                            </div>
+                            <div class="stage-description">
+                                Создание новых бизнес-процессов, роботов, интеграций по запросам отделов.
+                            </div>
+                            <div class="sub-processes">
+                                <div class="sub-item">Автоматическая рассылка сообщений гостям (заезд, выезд, отзыв)</div>
+                                <div class="sub-item">Автосоздание задач при смене статуса сделки</div>
+                                <div class="sub-item">Интеграция с внешними сервисами (коллтрекинг, аналитика, SMS-шлюз)</div>
+                                <div class="sub-item">Разработка кастомных отчётов (если стандартных недостаточно)</div>
+                                <div class="sub-item">Настройка чат-бота для частых вопросов гостей</div>
+                            </div>
+                            <div class="stage-details">
+                                <div class="detail-item">
+                                    <span class="detail-label">Система</span>
+                                    <span class="detail-value">Битрикс24 (БП + роботы) + PHP/JS (при необходимости)</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">KPI</span>
+                                    <span class="detail-value">% ручных операций, сокращённых автоматизацией</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="process-stage">
+                        <div class="stage-number" style="background: linear-gradient(135deg, #06B6D4, #3B82F6); color: white;">5</div>
+                        <div class="stage-content">
+                            <div class="stage-header">
+                                <span class="stage-name">Техническая поддержка сотрудников</span>
+                                <span class="stage-tags">
+                                    <span class="tag tag-manual">Ручной</span>
+                                    <span class="tag tag-system">Helpdesk</span>
+                                </span>
+                            </div>
+                            <div class="stage-description">
+                                Помощь сотрудникам всех отделов в работе с системами, обучение.
+                            </div>
+                            <div class="sub-processes">
+                                <div class="sub-item">Приём заявок в техподдержку (чат/задача в Битрикс24)</div>
+                                <div class="sub-item">Удалённая помощь (TeamViewer / AnyDesk)</div>
+                                <div class="sub-item">Обучение новых сотрудников работе с Битрикс24 и Bnovo</div>
+                                <div class="sub-item">Создание инструкций и базы знаний (Wiki в Битрикс24)</div>
+                                <div class="sub-item">Настройка рабочих мест, телефонов, доступов</div>
+                            </div>
+                            <div class="stage-details">
+                                <div class="detail-item">
+                                    <span class="detail-label">Система</span>
+                                    <span class="detail-value">Битрикс24 (Задачи + База знаний)</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">SLA</span>
+                                    <span class="detail-value">Реакция на заявку — 2 часа, решение — 24 часа</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="process-stage">
+                        <div class="stage-number" style="background: linear-gradient(135deg, #06B6D4, #3B82F6); color: white;">6</div>
+                        <div class="stage-content">
+                            <div class="stage-header">
+                                <span class="stage-name">Информационная безопасность</span>
+                                <span class="stage-tags">
+                                    <span class="tag tag-alert">Критично</span>
+                                    <span class="tag tag-system">Безопасность</span>
+                                </span>
+                            </div>
+                            <div class="stage-description">
+                                Защита данных гостей и компании, контроль доступов, резервное копирование.
+                            </div>
+                            <div class="sub-processes">
+                                <div class="sub-item">Управление доступами: создание/блокировка учётных записей при приёме/увольнении</div>
+                                <div class="sub-item">Двухфакторная аутентификация для администраторов</div>
+                                <div class="sub-item">Регулярное резервное копирование Битрикс24 и Bnovo</div>
+                                <div class="sub-item">Контроль доступа к персональным данным гостей (152-ФЗ)</div>
+                                <div class="sub-item">Аудит действий сотрудников в системах (логи)</div>
+                                <div class="sub-item">Обновление паролей, сертификатов, лицензий</div>
+                            </div>
+                            <div class="stage-details">
+                                <div class="detail-item">
+                                    <span class="detail-label">Система</span>
+                                    <span class="detail-value">Битрикс24 (журнал событий) + внешние бэкапы</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">KPI</span>
+                                    <span class="detail-value">0 инцидентов утечки данных, 100% бэкапов</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="process-stage">
+                        <div class="stage-number" style="background: linear-gradient(135deg, #06B6D4, #3B82F6); color: white;">7</div>
+                        <div class="stage-content">
+                            <div class="stage-header">
+                                <span class="stage-name">Управление сайтом и инфраструктурой</span>
+                                <span class="stage-tags">
+                                    <span class="tag tag-system">DevOps</span>
+                                    <span class="tag tag-manual">Ручной</span>
+                                </span>
+                            </div>
+                            <div class="stage-description">
+                                Поддержка корпоративного сайта, хостинг, домены, интеграции.
+                            </div>
+                            <div class="sub-processes">
+                                <div class="sub-item">Поддержка и обновление корпоративного сайта</div>
+                                <div class="sub-item">Интеграция виджета бронирования Bnovo на сайт</div>
+                                <div class="sub-item">Настройка SSL, CDN, мониторинг аптайма сайта</div>
+                                <div class="sub-item">Управление доменами, почтой, DNS</div>
+                                <div class="sub-item">Мониторинг нагрузки на серверы и оптимизация</div>
+                            </div>
+                            <div class="stage-details">
+                                <div class="detail-item">
+                                    <span class="detail-label">Система</span>
+                                    <span class="detail-value">CMS сайта + хостинг + Bnovo API</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">KPI</span>
+                                    <span class="detail-value">Аптайм сайта 99.9%, скорость загрузки &lt;2 сек</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== КРОСС-ФУНКЦИОНАЛЬНЫЕ СВЯЗИ ==================== -->
+        <div class="cross-connections">
+            <h3>Кросс-функциональные связи между отделами</h3>
+            <div class="connections-grid">
+                <div class="connection-card">
+                    <h4>Маркетинг &rarr; Продажи</h4>
+                    <p>Маркетинг передаёт квалифицированные лиды в CRM с UTM-метками. Продажи возвращают данные о конверсии для оптимизации рекламы. Еженедельные совещания по анализу эффективности каналов.</p>
+                </div>
+                <div class="connection-card">
+                    <h4>Продажи &rarr; Забота об объектах</h4>
+                    <p>При бронировании автоматически создаются задачи на подготовку объекта. При обращениях гостей во время проживания — срочные задачи мастерам. После выезда — задача на уборку.</p>
+                </div>
+                <div class="connection-card">
+                    <h4>Забота об объектах &rarr; Финансы</h4>
+                    <p>Заявки на закупки проходят согласование в финансовом отделе. Расходы на ремонт и инвентарь фиксируются для учёта себестоимости. Ежемесячная сверка складских остатков.</p>
+                </div>
+                <div class="connection-card">
+                    <h4>Финансы &rarr; Все отделы</h4>
+                    <p>Финансовый отдел предоставляет бюджеты на маркетинг, утверждает расходы на ремонт, рассчитывает зарплаты. Ежемесячная управленческая отчётность для руководителей всех отделов.</p>
+                </div>
+                <div class="connection-card">
+                    <h4>IT &rarr; Все отделы</h4>
+                    <p>IT обеспечивает работу всех систем, настраивает автоматизацию по запросам отделов, обучает сотрудников. Регулярный сбор потребностей в доработках от каждого отдела.</p>
+                </div>
+                <div class="connection-card">
+                    <h4>Bnovo &harr; Битрикс24 — Ядро интеграции</h4>
+                    <p>Bnovo — источник правды по бронированиям и календарям. Битрикс24 — операционный центр: задачи, CRM, коммуникации. Двусторонняя синхронизация обеспечивает единое информационное пространство.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== СХЕМА ИНТЕГРАЦИИ СИСТЕМ ==================== -->
+        <div class="cross-connections">
+            <h3>Схема интеграции систем</h3>
+            <div class="connections-grid">
+                <div class="connection-card">
+                    <h4>Bnovo — Channel Manager</h4>
+                    <p><strong>Входящие:</strong> Бронирования с OTA (Яндекс.Аренда, Суточно.ру, Airbnb, Booking, Ostrovok)<br><strong>Исходящие:</strong> Данные о бронированиях &rarr; Битрикс24 (сделки), Синхронизация календарей с OTA, Платёжные данные &rarr; Финансы</p>
+                </div>
+                <div class="connection-card">
+                    <h4>Битрикс24 — Операционный центр</h4>
+                    <p><strong>Входящие:</strong> Лиды (сайт, телефония, мессенджеры), Бронирования (Bnovo), Задачи (все отделы)<br><strong>Исходящие:</strong> Задачи отделу заботы, Отчёты руководству, Данные для зарплат, Аналитика маркетингу</p>
+                </div>
+                <div class="connection-card">
+                    <h4>1С / Excel — Финансовый учёт</h4>
+                    <p><strong>Входящие:</strong> Данные о выручке (Bnovo), Расходы (задачи Битрикс24), Зарплаты (KPI из CRM)<br><strong>Исходящие:</strong> Управленческая отчётность, Налоговая отчётность, Бюджеты отделам</p>
+                </div>
+                <div class="connection-card">
+                    <h4>Сайт + SEO + Реклама — Каналы привлечения</h4>
+                    <p><strong>Входящие:</strong> Трафик (органика, реклама)<br><strong>Исходящие:</strong> Лиды &rarr; Битрикс24, Бронирования &rarr; Bnovo (через виджет), Аналитика &rarr; Маркетинг</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer class="footer">
+        <p>Бизнес-процессы посуточной аренды | 52 объекта | Битрикс24 + Bnovo | Сгенерировано: 2026</p>
+        <p style="margin-top:8px; opacity:0.6;">Кликайте на заголовки отделов, чтобы свернуть/развернуть процессы</p>
+    </footer>
+
+    <script>
+        function toggleSwimlane(id) {
+            const swimlane = document.getElementById(id);
+            swimlane.classList.toggle('collapsed');
+        }
+    </script>
+</body>
+</html>
